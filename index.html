@@ -1,397 +1,231 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowRight, CheckCircle, Clock, Shield, Zap, AlertCircle, Lock } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mente Sob Controle</title>
 
-export default function LPVendaPremium() {
-  const [timeLeft, setTimeLeft] = useState({
-    hours: 2,
-    minutes: 47,
-    seconds: 30
-  });
-
-  // COUNTDOWN AUTOMÁTICO - Atualiza a cada segundo
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(prev => {
-        let { hours, minutes, seconds } = prev;
-        
-        seconds -= 1;
-        if (seconds < 0) {
-          seconds = 59;
-          minutes -= 1;
-        }
-        
-        if (minutes < 0) {
-          minutes = 59;
-          hours -= 1;
-        }
-        
-        // Se terminou, reseta pra próximo período
-        if (hours < 0) {
-          hours = 23;
-          minutes = 59;
-          seconds = 59;
-        }
-        
-        return { hours, minutes, seconds };
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  // Função pra abrir Kiwify (você vai mudar a URL depois)
-  const handleCheckout = () => {
-    // IMPORTANTE: Troca isso pela sua URL do Kiwify
-    window.open('https://seu-link-kiwify.com/checkout', '_blank');
-  };
-
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 overflow-x-hidden">
-      {/* URGENCY BAR - STICKY */}
-      <div className="fixed top-0 left-0 right-0 bg-gradient-to-r from-red-600 to-red-700 text-white py-3 px-4 text-center font-bold z-50 shadow-lg border-b-2 border-red-500">
-        <div className="flex items-center justify-center gap-2">
-          <Clock className="w-5 h-5 animate-pulse" />
-          <span>⏰ PROMOÇÃO ESPECIAL: 50% OFF</span>
-          <span className="text-red-200">|</span>
-          <span className="text-yellow-300 font-black">
-            {String(timeLeft.hours).padStart(2, '0')}:{String(timeLeft.minutes).padStart(2, '0')}:{String(timeLeft.seconds).padStart(2, '0')}
-          </span>
-          <span className="text-red-200">restantes</span>
-        </div>
-      </div>
-
-      {/* PADDING PRA NAO COBRIR */}
-      <div className="h-12"></div>
-
-      {/* HERO SECTION */}
-      <section className="pt-16 pb-8 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto">
-          {/* BADGE */}
-          <div className="flex justify-center mb-6">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-950/60 border border-red-500/50 rounded-full backdrop-blur">
-              <AlertCircle className="w-4 h-4 text-red-400" />
-              <p className="text-red-300 text-sm font-bold">⚠️ AVISO IMPORTANTE</p>
-            </div>
-          </div>
-
-          {/* HEADLINE */}
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight text-center">
-            Você Está <span className="bg-gradient-to-r from-red-500 to-red-400 bg-clip-text text-transparent">Desperdiçando</span> Sua Vida
-          </h1>
-
-          {/* SUBHEADLINE */}
-          <p className="text-xl sm:text-2xl text-slate-300 mb-8 leading-relaxed text-center max-w-2xl mx-auto">
-            Enquanto a ansiedade controla sua mente.
-          </p>
-
-          {/* MAIN CTA BOX */}
-          <div className="bg-gradient-to-br from-red-950/40 via-red-900/20 to-slate-900/40 border border-red-500/40 rounded-2xl p-8 mb-10 backdrop-blur-sm">
-            <div className="flex items-start gap-4">
-              <AlertCircle className="w-7 h-7 text-red-500 flex-shrink-0 mt-1" />
-              <div>
-                <p className="text-lg sm:text-xl text-slate-200 leading-relaxed">
-                  <span className="font-bold text-white block mb-2">Você sabe exatamente o que fazer.</span>
-                  Mas a ansiedade sabota você nos momentos mais importantes. No resultado? Você trabalha 3x mais duro, ganha 1/3 do que deveria, e vê outros colhendo as oportunidades que você deixa passar.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* QUANTO CUSTA SECTION */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-slate-900/50 border-y border-slate-800">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-10 text-center">
-            Quanto Custa Sua Ansiedade?
-          </h2>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {[
-              { value: "R$ 30k+", desc: "Oportunidades perdidas por medo" },
-              { value: "300+ h", desc: "Tempo gasto em batalha mental" },
-              { value: "∞", desc: "Potencial desperdiçado" }
-            ].map((item, idx) => (
-              <div key={idx} className="p-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl border border-slate-700 hover:border-red-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-red-500/10">
-                <p className="text-red-500 text-4xl sm:text-5xl font-black mb-3">{item.value}</p>
-                <p className="text-slate-300 text-sm sm:text-base">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PROBLEMA VS SOLUÇÃO */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 text-center">
-            O Ebook Que Muda Tudo
-          </h2>
-          <p className="text-slate-400 text-center mb-12">Tudo que você precisa saber em 5 capítulos</p>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-            {/* ANTES */}
-            <div className="bg-gradient-to-br from-red-950/30 to-red-900/20 border border-red-500/30 rounded-xl p-8">
-              <h3 className="text-2xl font-bold text-red-400 mb-6 flex items-center gap-2">
-                <span className="text-3xl">❌</span>
-                Antes (Com Ansiedade)
-              </h3>
-              <ul className="space-y-4">
-                {[
-                  "Mente presa em catástrofes que nunca acontecem",
-                  "Congelado nos momentos importantes",
-                  "Adia o que importa",
-                  "Decisões por desespero, não por clareza",
-                  "Perde oportunidades pro concorrente",
-                  "Trabalha demais, ganha de menos"
-                ].map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-slate-200">
-                    <span className="text-red-500 font-bold mt-0.5">•</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* DEPOIS */}
-            <div className="bg-gradient-to-br from-emerald-950/30 to-emerald-900/20 border border-emerald-500/30 rounded-xl p-8">
-              <h3 className="text-2xl font-bold text-emerald-400 mb-6 flex items-center gap-2">
-                <span className="text-3xl">✅</span>
-                Depois (Sem Ansiedade)
-              </h3>
-              <ul className="space-y-4">
-                {[
-                  "Mente clara e focada",
-                  "Age com confiança (até com medo)",
-                  "Executa o que planejou",
-                  "Decisões certas na primeira vez",
-                  "Pega as oportunidades",
-                  "Trabalha menos, ganha mais"
-                ].map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-slate-200">
-                    <CheckCircle className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* O QUE RECEBE */}
-          <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-slate-700 rounded-xl p-8 sm:p-10 backdrop-blur">
-            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2 text-center">
-              O Que Você Recebe
-            </h3>
-            <p className="text-slate-400 text-center mb-8">5 Capítulos Completos (60+ páginas)</p>
-            
-            <div className="space-y-4">
-              {[
-                {
-                  icon: Zap,
-                  num: "01",
-                  title: "O Que É Ansiedade (De Verdade)",
-                  desc: "Como seu cérebro funciona, por que o alarme toca errado"
-                },
-                {
-                  icon: AlertCircle,
-                  num: "02",
-                  title: "Os 3 Padrões Mentais Que Sabotam Você",
-                  desc: "Reconheça cada um e quebre o ciclo"
-                },
-                {
-                  icon: Clock,
-                  num: "03",
-                  title: "Técnica Para Desligar em 5 Minutos",
-                  desc: "2 métodos práticos que funcionam agora"
-                },
-                {
-                  icon: Shield,
-                  num: "04",
-                  title: "Plano de 30 Dias Para Reprogramar Sua Mente",
-                  desc: "Semana por semana: reconhecimento → ação → integração"
-                },
-                {
-                  icon: CheckCircle,
-                  num: "05",
-                  title: "Os Erros Que Mantêm Você Preso",
-                  desc: "4 armadilhas que 90% das pessoas caem"
-                }
-              ].map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <div key={idx} className="flex gap-4 p-5 bg-slate-900/50 rounded-lg border border-slate-700/50 hover:border-red-500/40 transition-all duration-300 group">
-                    <div className="flex items-start gap-3 flex-1 min-w-0">
-                      <div className="flex-shrink-0">
-                        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-red-500/20 border border-red-500/50 group-hover:bg-red-500/30 transition-colors">
-                          <span className="text-red-400 font-bold text-xs">{item.num}</span>
-                        </div>
-                      </div>
-                      <div className="min-w-0">
-                        <p className="font-bold text-white mb-1 text-sm sm:text-base">{item.title}</p>
-                        <p className="text-slate-400 text-xs sm:text-sm">{item.desc}</p>
-                      </div>
-                    </div>
-                    <Icon className="w-5 h-5 text-red-500 flex-shrink-0 mt-1 hidden sm:block" />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SOCIAL PROOF */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-900/50 border-y border-slate-800">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-12 text-center">
-            Quem Já Investiu e Saiu da Ansiedade
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                name: "Ronaldo T.",
-                role: "Gestor de Tráfego",
-                quote: "Perdi 2 anos. Agora tomo decisão certa na primeira vez. O ebook pagou sozinho em 1 semana."
-              },
-              {
-                name: "Marina S.",
-                role: "Empreendedora",
-                quote: "Finalmente entendi meu padrão. Fiz os 30 dias e faturei 3x mais em 3 meses. Melhor investimento."
-              },
-              {
-                name: "Carlos B.",
-                role: "Executivo",
-                quote: "Finalmente consigo estar presente. A técnica salvou minha semana várias vezes."
-              }
-            ].map((test, idx) => (
-              <div key={idx} className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl p-6 border border-slate-700 hover:border-slate-600 transition-all duration-300 hover:shadow-lg hover:shadow-slate-800/50">
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => <span key={i} className="text-yellow-400 text-lg">★</span>)}
-                </div>
-                <p className="text-slate-200 italic mb-4 text-sm sm:text-base">"{test.quote}"</p>
-                <p className="font-bold text-white text-sm">{test.name}</p>
-                <p className="text-slate-400 text-xs">{test.role}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA FINAL - BOTÃO KIWIFY */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto">
-          <button 
-            onClick={handleCheckout}
-            className="w-full group relative"
-          >
-            {/* GLOW EFFECT */}
-            <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-red-500 rounded-xl blur-xl opacity-0 group-hover:opacity-30 transition-opacity duration-300"></div>
-            
-            {/* BUTTON */}
-            <div className="relative bg-gradient-to-br from-red-600 via-red-600 to-red-700 border-2 border-red-500 rounded-xl p-10 sm:p-12 hover:shadow-2xl hover:shadow-red-500/30 transition-all duration-300 group-hover:scale-105 group-active:scale-95">
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <Lock className="w-5 h-5 text-red-100" />
-                <h3 className="text-3xl sm:text-4xl font-black text-white">SIM, Quero o Ebook</h3>
-              </div>
-              <p className="text-red-100 text-base sm:text-lg mb-8">Acesso imediato ao PDF (entrega em 5 minutos)</p>
-              
-              {/* PRICE BOX */}
-              <div className="mb-8 p-6 bg-white/10 backdrop-blur rounded-lg border border-red-400/30">
-                <div className="flex items-center justify-center gap-3 mb-3 flex-wrap">
-                  <span className="text-red-200 line-through text-xl sm:text-2xl">R$ 97</span>
-                  <span className="text-4xl sm:text-5xl font-black text-white">R$ 47</span>
-                  <span className="text-red-200 font-bold text-sm bg-red-900/50 px-3 py-1 rounded-full border border-red-500/50">50% OFF</span>
-                </div>
-                <p className="text-red-100 text-sm text-center">Promoção válida por {String(timeLeft.hours).padStart(2, '0')}:{String(timeLeft.minutes).padStart(2, '0')}</p>
-              </div>
-
-              {/* BENEFITS */}
-              <div className="space-y-3 mb-8 text-white">
-                {[
-                  "✓ Acesso imediato",
-                  "✓ 5 capítulos completos",
-                  "✓ Técnicas prontas pra usar",
-                  "✓ Garantia: 7 dias money-back"
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-3 text-sm sm:text-base">
-                    <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* CTA TEXT */}
-              <div className="flex items-center justify-center gap-2 text-white text-lg sm:text-xl font-bold">
-                <span>Ir pro Checkout</span>
-                <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </div>
-          </button>
-
-          {/* SEGURANÇA */}
-          <div className="mt-6 text-center space-y-2">
-            <p className="text-slate-400 text-xs sm:text-sm flex items-center justify-center gap-2">
-              <Lock className="w-4 h-4" />
-              Pagamento 100% seguro via Kiwify
-            </p>
-            <p className="text-slate-500 text-xs">
-              Se não gostar, devolvemos seu dinheiro em 7 dias. Sem perguntas.
-            </p>
-            <p className="text-slate-600 text-xs">
-              Depois dessa promoção, volta pro preço de R$ 97.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-900/50 border-t border-slate-800">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-10 text-center">
-            Dúvidas Frequentes
-          </h2>
-          
-          <div className="space-y-4">
-            {[
-              {
-                q: "Como funciona o acesso?",
-                a: "Após o pagamento, você recebe um link com o PDF em menos de 5 minutos. Pode ler no celular, tablet ou computador."
-              },
-              {
-                q: "Garante resultado?",
-                a: "O ebook tem técnicas que funcionam. Mas resultado depende de você aplicar. Se testar por 7 dias e achar que não vale, devolvemos seu dinheiro."
-              },
-              {
-                q: "Qual é o prazo?",
-                a: "Sem prazo. Você compra uma vez e tem acesso forever. Pode ler hoje ou em 3 meses, quando tiver vontade."
-              },
-              {
-                q: "É só PDF ou tem mais?",
-                a: "É o ebook em PDF. 5 capítulos, +60 páginas, tudo o que você precisa saber."
-              },
-              {
-                q: "Vale a pena?",
-                a: "Se você sente ansiedade que sabota sua performance, vale. Uma decisão certa que o ebook ajuda a tomar já paga o investimento 10x."
-              }
-            ].map((item, idx) => (
-              <details key={idx} className="group bg-slate-800 border border-slate-700 rounded-lg p-6 hover:border-slate-600 transition-colors cursor-pointer">
-                <summary className="flex items-center justify-between font-bold text-white cursor-pointer">
-                  <span>{item.q}</span>
-                  <span className="group-open:rotate-180 transition-transform text-red-500">▼</span>
-                </summary>
-                <p className="text-slate-300 mt-4 text-sm sm:text-base">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="py-10 px-4 border-t border-slate-800 text-center text-slate-500 text-xs sm:text-sm">
-        <p>© 2024 • Leandro - Especialista em Performance e Mentalidade.</p>
-        <p className="mt-2">Todos os direitos reservados.</p>
-      </footer>
-    </div>
-  );
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
 }
+
+body{
+    background:#0b0b0b;
+    color:#fff;
+    line-height:1.6;
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(180deg,#000,#111);
+}
+
+.hero h1{
+    font-size:4rem;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero span{
+    color:#d4af37;
+}
+
+.hero p{
+    font-size:1.3rem;
+    color:#bbb;
+    max-width:800px;
+    margin:0 auto 30px;
+}
+
+.btn{
+    display:inline-block;
+    background:#d4af37;
+    color:#000;
+    padding:18px 40px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.section{
+    padding:100px 0;
+}
+
+.section h2{
+    font-size:2.5rem;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    margin-top:50px;
+}
+
+.card{
+    background:#151515;
+    padding:30px;
+    border-radius:20px;
+    border:1px solid #222;
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#d4af37;
+}
+
+.highlight{
+    background:#111;
+    text-align:center;
+}
+
+.highlight p{
+    max-width:800px;
+    margin:auto;
+    font-size:1.2rem;
+}
+
+.cta{
+    text-align:center;
+    padding:120px 0;
+}
+
+.cta h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.price{
+    font-size:3.5rem;
+    color:#d4af37;
+    margin:30px 0;
+}
+
+.footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+    border-top:1px solid #222;
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="container">
+<h1>VOCÊ NÃO ESTÁ CANSADO.<br><span>VOCÊ ESTÁ EM ALERTA O TEMPO TODO.</span></h1>
+
+<p>
+Descubra estratégias práticas para reduzir pensamentos acelerados,
+recuperar clareza mental e construir uma rotina com mais tranquilidade.
+</p>
+
+<a href="#comprar" class="btn">QUERO TER ACESSO AGORA</a>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<h2>O QUE ESTÁ ROUBANDO SUA PAZ?</h2>
+
+<div class="cards">
+<div class="card">
+<h3>Pensamentos Excessivos</h3>
+<p>Sua mente não para nem quando tudo parece estar bem.</p>
+</div>
+
+<div class="card">
+<h3>Ansiedade Constante</h3>
+<p>Preocupações repetitivas drenam sua energia diariamente.</p>
+</div>
+
+<div class="card">
+<h3>Falta de Foco</h3>
+<p>Dificuldade para se concentrar no que realmente importa.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section highlight">
+<div class="container">
+<h2>A VERDADE QUE POUCOS FALAM</h2>
+
+<p>
+Você não precisa lutar contra sua mente todos os dias.
+Quando aprende a reconhecer os padrões que alimentam a ansiedade,
+começa a recuperar o controle das suas emoções e decisões.
+</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<h2>O QUE VOCÊ VAI APRENDER</h2>
+
+<div class="cards">
+<div class="card">
+<h3>✓ Identificar gatilhos</h3>
+<p>Aprenda a reconhecer comportamentos que aumentam a ansiedade.</p>
+</div>
+
+<div class="card">
+<h3>✓ Interromper ciclos mentais</h3>
+<p>Técnicas para lidar melhor com pensamentos repetitivos.</p>
+</div>
+
+<div class="card">
+<h3>✓ Recuperar clareza mental</h3>
+<p>Estratégias para focar no presente e reduzir sobrecarga mental.</p>
+</div>
+
+<div class="card">
+<h3>✓ Construir hábitos</h3>
+<p>Rotinas simples para uma vida mais equilibrada.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="comprar" class="cta">
+<div class="container">
+
+<h2>MENTE SOB CONTROLE</h2>
+
+<p>
+Acesso imediato ao ebook digital.
+</p>
+
+<div class="price">R$ 27,90</div>
+
+<a href="#" class="btn">RECEBER ACESSO AGORA</a>
+
+</div>
+</section>
+
+<footer class="footer">
+© 2026 - Todos os direitos reservados.
+</footer>
+
+</body>
+</html>
